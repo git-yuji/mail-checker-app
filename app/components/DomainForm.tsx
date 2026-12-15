@@ -305,67 +305,57 @@ export default function DomainForm() {
 
       {result?.result && (
         <section
-          className="mt-6 text-left"
+          className="mt-4 text-left md:mt-9"
           aria-labelledby="dns-result-heading"
           aria-live="polite"
         >
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-sm text-slate-500">{result.message}</p>
-              <h2
-                id="dns-result-heading"
-                className="mt-1 break-all text-xl font-bold text-slate-900"
-              >
-                {result.result.domain} の診断結果
-              </h2>
-            </div>
+          <h2
+            id="dns-result-heading"
+            className="text-2xl font-bold tracking-wide md:text-4xl"
+          >
+            診断結果
+          </h2>
+          <p className="break-all text-lg text-neutral-700 md:text-2xl">
+            {result.result.domain}
+          </p>
+          <span className="sr-only">{result.message}</span>
 
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <CopyResultButton
-                label="技術者向けをコピー"
-                text={formatTechnicalResult(result.result)}
-              />
-              <CopyResultButton
-                label="顧客向けをコピー"
-                text={formatCustomerResult(result.result)}
-              />
-            </div>
-          </div>
+          <RecommendationList
+            recommendations={getRecommendations(result.result)}
+          />
 
-          <div className="mt-4 grid gap-4 lg:grid-cols-3">
+          <div className="mt-3 grid items-start gap-1.5 md:mt-5 md:grid-cols-2 md:gap-x-5 md:gap-y-4">
             <DnsResultCard
               title="MX"
-              status={result.result.mx.status}
-              message={result.result.mx.message}
-              records={result.result.mx.records}
-              details={result.result.mx.details}
+              description="受信サーバー"
+              check={result.result.mx}
             />
             <DnsResultCard
               title="SPF"
-              status={result.result.spf.status}
-              message={result.result.spf.message}
-              records={result.result.spf.records}
-              details={result.result.spf.details}
+              description="送信元認証"
+              check={result.result.spf}
             />
             <DnsResultCard
               title="DMARC"
-              status={result.result.dmarc.status}
-              message={result.result.dmarc.message}
-              records={result.result.dmarc.records}
-              details={result.result.dmarc.details}
+              description="なりすまし対策"
+              check={result.result.dmarc}
             />
             <DnsResultCard
-              title={`DKIM（${result.result.dkimSelector}）`}
-              status={result.result.dkim.status}
-              message={result.result.dkim.message}
-              records={result.result.dkim.records}
-              details={result.result.dkim.details}
+              title="DKIM"
+              description="電子署名"
+              check={result.result.dkim}
+              selector={result.result.dkimSelector}
             />
           </div>
 
-          <div className="mt-6">
-            <RecommendationList
-              recommendations={getRecommendations(result.result)}
+          <div className="mt-6 grid gap-3 md:mt-9 md:grid-cols-2 md:gap-6">
+            <CopyResultButton
+              label="技術者向けをコピー"
+              text={formatTechnicalResult(result.result)}
+            />
+            <CopyResultButton
+              label="顧客向けをコピー"
+              text={formatCustomerResult(result.result)}
             />
           </div>
         </section>
