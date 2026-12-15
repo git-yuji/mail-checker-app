@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useRef, useState } from "react";
+import { FormEvent, type ReactNode, useRef, useState } from "react";
 import {
   isValidDkimRecordName,
   isValidDkimSelector,
@@ -28,7 +28,7 @@ const selectorSuggestions = ["google", "selector1", "selector2"];
 const inputClass =
   "h-11 w-full rounded-lg border border-gray-400 bg-white px-4 text-lg! placeholder:text-neutral-500 focus:border-brand focus:outline-2 focus:outline-offset-2 focus:outline-brand aria-invalid:border-red-700 aria-invalid:focus:outline-red-700 md:h-13 md:text-xl!";
 
-export default function DomainForm() {
+export default function DomainForm({ children }: { children: ReactNode }) {
   const [domain, setDomain] = useState("");
   const [dkimSelector, setDkimSelector] = useState("google");
   const [domainError, setDomainError] = useState("");
@@ -303,9 +303,9 @@ export default function DomainForm() {
         {isLoading ? "DNS設定を診断しています。" : ""}
       </p>
 
-      {result?.result && (
+      {result?.result ? (
         <section
-          className="mt-4 text-left md:mt-9"
+          className="mt-3 text-left md:mt-9"
           aria-labelledby="dns-result-heading"
           aria-live="polite"
         >
@@ -324,7 +324,7 @@ export default function DomainForm() {
             recommendations={getRecommendations(result.result)}
           />
 
-          <div className="mt-3 grid items-start gap-1.5 md:mt-5 md:grid-cols-2 md:gap-x-5 md:gap-y-4">
+          <div className="mt-2 grid items-start gap-1 md:mt-5 md:grid-cols-2 md:gap-x-5 md:gap-y-4">
             <DnsResultCard
               title="MX"
               description="受信サーバー"
@@ -348,17 +348,19 @@ export default function DomainForm() {
             />
           </div>
 
-          <div className="mt-6 grid gap-3 md:mt-9 md:grid-cols-2 md:gap-6">
+          <div className="mt-4 grid gap-2 md:mt-9 md:grid-cols-2 md:gap-6">
             <CopyResultButton
-              label="技術者向けをコピー"
+              label="技術者向けにコピー"
               text={formatTechnicalResult(result.result)}
             />
             <CopyResultButton
-              label="顧客向けをコピー"
+              label="顧客向けにコピー"
               text={formatCustomerResult(result.result)}
             />
           </div>
         </section>
+      ) : (
+        children
       )}
     </div>
   );
