@@ -122,7 +122,9 @@ function formatRecord(record: DnsRecord): string {
     return record;
   }
 
-  return `優先度 ${record.priority}：${record.exchange}`;
+  // Null MX のルート名はリゾルバーによって空文字で返る。
+  const exchange = record.priority === 0 && record.exchange === "" ? "." : record.exchange;
+  return `優先度 ${record.priority}：${exchange}`;
 }
 
 function getRecordKey(record: DnsRecord, index: number): string {
