@@ -2,53 +2,52 @@ import DomainForm from "./components/DomainForm";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center px-6 py-5">
-          <p className="text-lg font-bold">メール設定診断</p>
-        </div>
+    <div className="min-h-screen">
+      <header className="flex justify-center sm:pt-3">
+        <a
+          href="https://yuyu-web.com/"
+          className="inline-flex min-h-11 items-center pl-[0.24em] text-[1.18rem] font-[750] [font-family:system-ui,sans-serif] tracking-[0.24em] transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none sm:text-[1.7rem]"
+        >
+          YUYU WEB
+        </a>
       </header>
 
       <main>
-        <section className="px-6 py-20">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="mb-4 text-sm font-bold tracking-widest text-blue-600">
-              MAIL CONFIGURATION CHECKER
-            </p>
-
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-              メール設定を
-              <span className="text-blue-600">簡単にチェック</span>
+        <section className="page-width pb-12 text-center sm:pb-16">
+          <div className="relative isolate pt-6 pb-3 sm:pt-[4.5rem] sm:pb-8">
+            <div aria-hidden="true" className="hero-globe" />
+            <h1 className="text-[clamp(1.8rem,9vw,3.875rem)] leading-[1.2] font-extrabold tracking-[0.04em]">
+              メール設定診断
             </h1>
-
-            <p className="mx-auto mt-6 max-w-2xl leading-8 text-slate-600">
-              ドメインとDKIMセレクタを入力すると、SPF・DMARC・MX・DKIMレコードなどの
-              メールに関するDNS設定を確認できます。
+            <p className="mt-2 text-[clamp(1rem,2.1vw,1.375rem)] leading-normal tracking-[0.04em] text-balance text-neutral-700">
+              メールの送受信やなりすまし対策に関する
+              <br className="hidden min-[360px]:max-sm:block" />
+              DNS設定を確認できます。
             </p>
+          </div>
 
-            <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <DomainForm />
+          <div className="rounded-2xl border border-black/5 bg-white p-4 shadow-panel sm:p-6">
+            <DomainForm />
 
-              <p className="mt-4 text-left text-sm text-slate-500">
-                URLではなく、example.comのようにドメインのみ入力してください。
-              </p>
-            </div>
+            <p className="mt-4 text-left text-sm text-slate-500">
+              URLではなく、example.comのようにドメインのみ入力してください。
+            </p>
           </div>
         </section>
 
-        <section className="px-6 pb-20">
+        <section className="page-width pb-20">
           <div className="mx-auto max-w-5xl">
             <div className="mb-10 text-center">
               <h2 className="text-2xl font-bold">確認できる項目</h2>
 
-              <p className="mt-3 text-slate-600">
-                メール送受信に関係する主要なDNSレコードを確認します。
+              <p className="mt-3 text-balance text-slate-600">
+                ドメインとDKIMセレクタを入力すると、メール送受信に関係する主要なDNSレコードを確認できます。
               </p>
             </div>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
               <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <p className="text-sm font-bold text-blue-600">SPF</p>
+                <p className="text-sm font-bold text-brand">SPF</p>
 
                 <h3 className="mt-2 text-lg font-bold">送信元サーバーの確認</h3>
 
@@ -58,7 +57,7 @@ export default function Home() {
               </article>
 
               <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <p className="text-sm font-bold text-blue-600">DMARC</p>
+                <p className="text-sm font-bold text-brand">DMARC</p>
 
                 <h3 className="mt-2 text-lg font-bold">なりすまし対策の確認</h3>
 
@@ -68,7 +67,7 @@ export default function Home() {
               </article>
 
               <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <p className="text-sm font-bold text-blue-600">MX</p>
+                <p className="text-sm font-bold text-brand">MX</p>
 
                 <h3 className="mt-2 text-lg font-bold">受信サーバーの確認</h3>
 
@@ -78,7 +77,7 @@ export default function Home() {
               </article>
 
               <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <p className="text-sm font-bold text-blue-600">DKIM</p>
+                <p className="text-sm font-bold text-brand">DKIM</p>
 
                 <h3 className="mt-2 text-lg font-bold">署名鍵の確認</h3>
 
@@ -90,8 +89,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="border-t border-slate-200 bg-white px-6 py-10">
-          <div className="mx-auto max-w-3xl">
+        <section className="border-t border-slate-200 bg-white py-10">
+          <div className="page-width">
             <h2 className="font-bold">ご利用にあたって</h2>
 
             <p className="mt-3 text-sm leading-7 text-slate-600">
