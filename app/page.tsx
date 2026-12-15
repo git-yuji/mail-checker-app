@@ -26,13 +26,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-black/5 bg-white p-4 shadow-panel sm:p-6">
-            <DomainForm />
-
-            <p className="mt-4 text-left text-sm text-slate-500">
-              URLではなく、example.comのようにドメインのみ入力してください。
-            </p>
-          </div>
+          <DomainForm />
         </section>
 
         <section className="page-width pb-20">
