@@ -1,92 +1,50 @@
-import type {
-  Recommendation,
-  RecommendationLevel,
-} from "@/app/types/dns";
+import type { Recommendation } from "@/app/types/dns";
+import WarningIcon from "./WarningIcon";
 
-type RecommendationListProps = {
-  recommendations: Recommendation[];
-};
-
-const levelConfig: Record<
-  RecommendationLevel,
-  {
-    label: string;
-    cardClass: string;
-    badgeClass: string;
-  }
-> = {
-  info: {
-    label: "参考",
-    cardClass: "border-blue-200 bg-blue-50",
-    badgeClass: "bg-blue-100 text-blue-700",
-  },
-  warning: {
-    label: "要確認",
-    cardClass: "border-yellow-200 bg-yellow-50",
-    badgeClass: "bg-yellow-100 text-yellow-700",
-  },
-  important: {
-    label: "優先対応",
-    cardClass: "border-red-200 bg-red-50",
-    badgeClass: "bg-red-100 text-red-700",
-  },
+const levelLabels = {
+  info: "参考",
+  warning: "要確認",
 };
 
 export default function RecommendationList({
   recommendations,
-}: RecommendationListProps) {
-  if (recommendations.length === 0) {
-    return (
-      <section className="rounded-lg border border-green-200 bg-green-50 p-5">
-        <h2 className="font-bold text-green-900">
-          現時点で優先して確認する項目はありません
-        </h2>
-        <p className="mt-2 text-sm text-green-800">
-          今回確認したMX・SPF・DMARCには、大きな問題は見つかりませんでした。
-        </p>
-      </section>
-    );
-  }
+}: {
+  recommendations: Recommendation[];
+}) {
+  if (!recommendations.length) return null;
 
   return (
-    <section className="space-y-4" aria-labelledby="recommendations-heading">
-      <div>
-        <h2
-          id="recommendations-heading"
-          className="text-lg font-bold text-slate-900"
-        >
+    <section
+      aria-labelledby="recommendations-heading"
+      className="mt-3 flex items-start rounded-xl bg-[#fff4df] px-3 py-2 md:mt-4 md:px-7 md:py-3"
+    >
+      <WarningIcon className="mt-2 mr-3 size-6 shrink-0 text-amber-600 md:mr-6 md:size-9" />
+      <div className="min-w-0 flex-1 border-l border-amber-600 pl-3 [overflow-wrap:anywhere] md:pl-6">
+        <h3 id="recommendations-heading" className="font-bold md:text-xl">
           次に確認すること
-        </h2>
-        <p className="mt-1 text-sm text-slate-600">
-          診断結果をもとに、確認をおすすめする項目です。
-        </p>
-      </div>
-
-      <div className="space-y-3">
-        {recommendations.map((recommendation) => {
-          const config = levelConfig[recommendation.level];
-
-          return (
-            <article
-              key={recommendation.id}
-              className={`rounded-lg border p-5 ${config.cardClass}`}
-            >
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <h3 className="font-bold text-slate-900">
-                  {recommendation.title}
-                </h3>
-                <span
-                  className={`w-fit rounded-full px-3 py-1 text-xs font-bold ${config.badgeClass}`}
-                >
-                  {config.label}
-                </span>
-              </div>
-              <p className="mt-3 text-sm leading-6 text-slate-700">
-                {recommendation.description}
-              </p>
-            </article>
-          );
-        })}
+        </h3>
+        <ul className="divide-y divide-amber-800/20 text-sm md:text-lg">
+          {recommendations.map(({ id, title, description, level }) => (
+            <li key={id} className="py-2 first:pt-0 last:pb-0">
+              <details>
+                <summary className="cursor-pointer rounded-sm marker:text-amber-700 focus-visible:outline-2 focus-visible:outline-brand">
+                  {title}
+                  {level === "important" && (
+                    <span className="ml-2 inline-block font-bold text-red-800">
+                      優先対応
+                    </span>
+                  )}
+                </summary>
+                <p className="mt-2 text-sm leading-relaxed text-stone-700 md:text-base">
+                  {level !== "important" && (
+                    <span className="mr-2 font-bold">{levelLabels[level]}</span>
+                  )}
+                  {description}
+                </p>
+              </details>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
