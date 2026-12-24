@@ -9,7 +9,7 @@ type DnsRecord = string | MxRecord;
 
 export type ResultMode = "technical" | "customer";
 
-const statusLabels: Record<CheckStatus, string> = {
+export const statusLabels: Record<CheckStatus, string> = {
   success: "正常",
   warning: "要確認",
   error: "エラー",

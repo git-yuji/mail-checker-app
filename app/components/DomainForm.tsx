@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, type ReactNode, useRef, useState } from "react";
+import { rememberResult } from "@/app/lib/compare-results";
 import {
   isValidDkimRecordName,
   isValidDkimSelector,
@@ -15,6 +16,7 @@ import type { DnsCheckResult } from "@/app/types/dns";
 import CopyResultButton from "./CopyResultButton";
 import DnsResultCard from "./DnsResultCard";
 import RecommendationList from "./RecommendationList";
+import ResultComparison from "./ResultComparison";
 
 type ApiResponse = {
   status: "success" | "error";
@@ -35,6 +37,8 @@ export default function DomainForm({ children }: { children: ReactNode }) {
   const [selectorError, setSelectorError] = useState("");
   const [requestError, setRequestError] = useState("");
   const [result, setResult] = useState<ApiResponse | null>(null);
+  const history = useRef(new Map<string, DnsCheckResult>());
+  const [previous, setPrevious] = useState<DnsCheckResult>();
   const [isLoading, setIsLoading] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const domainInput = useRef<HTMLInputElement>(null);
@@ -107,11 +111,12 @@ export default function DomainForm({ children }: { children: ReactNode }) {
 
       const data = (await response.json()) as ApiResponse;
 
-      if (!response.ok) {
+      if (!response.ok || data.status !== "success" || !data.result) {
         setRequestError(data.message);
         return;
       }
 
+      setPrevious(rememberResult(history.current, data.result));
       setResult(data);
     } catch {
       setRequestError("通信に失敗しました。時間を置いて再度お試しください。");
@@ -319,6 +324,8 @@ export default function DomainForm({ children }: { children: ReactNode }) {
             {result.result.domain}
           </p>
           <span className="sr-only">{result.message}</span>
+
+          <ResultComparison previous={previous} current={result.result} />
 
           <RecommendationList
             recommendations={getRecommendations(result.result)}
