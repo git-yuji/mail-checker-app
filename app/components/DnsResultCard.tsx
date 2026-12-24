@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { formatRecord, isUnavailable } from "@/app/lib/compare-results";
 import type { MxRecord, RecordCheck } from "@/app/types/dns";
 import WarningIcon from "./WarningIcon";
 
@@ -27,13 +28,7 @@ export default function DnsResultCard({
   const [expanded, setExpanded] = useState(false);
   const panelId = useId();
   // DNS取得失敗は、取得した設定への注意と区別して表示する。
-  const unavailable = [
-    "timeout",
-    "server-error",
-    "lookup-failed",
-    "domain-not-found",
-  ].includes(reason);
-  const state = status === "warning" && unavailable ? "unknown" : status;
+  const state = status === "warning" && isUnavailable(reason) ? "unknown" : status;
   const { label, color, path } = statusConfig[state];
 
   return (
@@ -115,16 +110,6 @@ export default function DnsResultCard({
       </div>
     </article>
   );
-}
-
-function formatRecord(record: DnsRecord): string {
-  if (typeof record === "string") {
-    return record;
-  }
-
-  // Null MX のルート名はリゾルバーによって空文字で返る。
-  const exchange = record.priority === 0 && record.exchange === "" ? "." : record.exchange;
-  return `優先度 ${record.priority}：${exchange}`;
 }
 
 function getRecordKey(record: DnsRecord, index: number): string {
